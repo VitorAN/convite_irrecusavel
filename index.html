@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bora?</title>
+
+    <style>
+        *{
+            /*PRA MUDAR AS CORES*/
+            --backgroundcolor: #552500; 
+            --bodycolor: rgba(209,155,83,255);
+            --textcolor1: white;
+            --textcolor2: yellow;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin: 0;
+        }
+        body{
+            overflow: scroll;
+        }
+
+        header{
+            color: var(--textcolor1);
+            display: grid;
+            grid-template-columns: repeat(5, 20vw);
+            grid-template-rows: 2;
+            background-color: var(--backgroundcolor);
+            font-size: 1rem;
+            width: auto;
+        }
+
+        nav{
+            background-color: var(--bodycolor);
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            grid-template-columns: repeat(9, 11vw);
+            grid-template-rows: repeat(7, 9vh);
+        }
+        
+        h2{
+            color: var(--textcolor1);
+            font-size: 1rem;
+            padding-bottom: .2rem;
+            grid-column: 1 / span 5;
+        }
+
+        .center{
+            text-align: center;
+        }
+
+        .backgroundCol1{
+            background-color: var(--backgroundcolor);
+        }
+
+        #button1, #button2{
+            height: 100%;
+            width: 100%;
+            font-size: auto;
+            background-color: var(--backgroundcolor);
+            color: var(--textcolor1);
+            font-weight: bold;
+            border-radius: 4rem;
+            justify-content: center;
+        }
+        #button1{
+            grid-column-start: 4;
+            grid-row-start: 4;
+        }
+        
+        #button2{
+            grid-column-start: 6;
+            grid-row-start: 4;
+        }
+
+        #Title{
+            width: 100%;
+            grid-column: 2 / span 3;
+            display: flex;
+            justify-content: center;
+
+        }
+       
+        #OleCounter{
+            color: var(--textcolor1);
+            display: flex;
+            justify-content: center;
+            grid-column-start: 5;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        var ole = 0;
+
+        function getRandomInt(min, max) {
+            min = Math.ceil(min);
+            max = Math.floor(max);
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function randomLocation(isQuase) {
+            var elem = document.getElementById("button2");
+            var valid = false;
+            var randomStep = getRandomInt(1,4);
+           
+            while(!valid)
+            {
+                var randX = getRandomInt(1, 9);
+                var randY = getRandomInt(1, 7);
+                /*console.log(randX + ', '+ randY);*/
+                
+                if(randX != 4 || randY != 5){
+                    valid = true;
+                }
+            }
+            elem.style.gridColumn = randX;
+            elem.style.gridRow = randY;
+        
+            var OleCounter = document.getElementById('OleCounter');
+
+            ole++;
+
+            if(!isQuase || randomStep==1){
+                OleCounter.style.color = 'var(--textcolor1)';
+                updateOle();
+            }
+        }
+
+        function updateOle(){
+            var OleCounter = document.getElementById('OleCounter');
+            OleCounter.innerHTML = 'Olé(s): '+ ole;
+        }
+
+        function quase(){
+            var quase = document.getElementById('OleCounter');
+            quase.innerHTML = 'Quase eim!';
+            quase.style.color = 'var(--textcolor2)';
+            randomLocation(true);
+        }
+
+    </script>
+
+    <header id="headerID">
+        <div id="Title">
+            <h1 class="center">E ai, [NOME]</h1>
+        </div>
+        <div id="OleCounter">
+        
+        </div>
+        <h2 class="center backgroundCol1">Vamos no [EVENTO/LUGAR]?<br>Ou [ALTERNATIVA/DEIXAR EM BRANCO SE QUISER]</h2>
+    </header>
+
+    
+    <nav>
+        <a id="button1" href="https://www.youtube.com/shorts/G8OW5NTQ_Qw">
+        <button id="button1">Sim!!</button></a>
+        <button id="button2" onmouseover="randomLocation(false)" onclick="quase()">Não :(</button>
+    </nav>
+    <footer> [RECADO DA HORA] </footer>
+</body>
+</html>
